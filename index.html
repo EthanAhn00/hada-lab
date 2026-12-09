@@ -451,7 +451,7 @@
         }
 
         .member-group { margin-bottom: 48px; }
-        .member-group:last-of-type { margin-bottom: 36px; }
+        .member-group:last-of-type { margin-bottom: 0; }
 
         .pi-row {
             display: grid;
@@ -577,24 +577,61 @@
             word-break: break-all;
         }
 
-        .callout-banner {
-            border: 1px solid var(--border-strong);
-            border-top: 3px solid var(--gold);
-            padding: 32px;
+        .intern-grid .student-card { padding: 20px 16px; }
+
+        .recruit-slot {
+            border: 1px dashed var(--border-strong);
+            background: var(--bg-alt);
+            padding: 40px 28px;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            margin-top: 36px;
+            word-break: keep-all;
         }
 
-        .callout-banner h3 {
-            font-size: 1.2rem;
+        .recruit-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .recruit-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
             color: var(--ink);
         }
 
-        .callout-banner p {
-            color: var(--ink-muted);
-            margin-top: 6px;
+        .recruit-desc {
             font-size: 0.88rem;
+            color: var(--ink-sub);
+            margin-top: 8px;
+            max-width: 560px;
+            line-height: 1.6;
         }
+
+        .recruit-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy-700);
+            border-bottom: 1px solid var(--navy-700);
+            padding-bottom: 1px;
+        }
+
+        .recruit-contact:hover { color: var(--gold); border-color: var(--gold); }
 
         /* ===== Publications ===== */
         .scholar-box {
@@ -785,30 +822,82 @@
 
         /* ===== News Carousel ===== */
         .carousel-container {
+            /* Height of the image area: 4:3 of the content width, capped on large screens */
+            --media-h: min(640px, calc((100vw - 42px) * 0.75));
             position: relative;
-            background: #ffffff;
+            background: var(--bg);
             border: 1px solid var(--border-strong);
             overflow: hidden;
         }
 
         .carousel-track {
             display: flex;
+            align-items: stretch;
             transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .carousel-track img {
-            width: 100%;
-            height: auto;
-            max-height: 560px;
-            object-fit: contain;
-            flex-shrink: 0;
-            background: #ffffff;
-            padding: 14px;
+        .news-slide {
+            flex: 0 0 100%;
+            min-width: 0;
         }
+
+        .news-media {
+            height: var(--media-h);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .news-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .news-caption {
+            padding: 22px 28px 6px;
+            border-top: 1px solid var(--border);
+        }
+
+        .news-date {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--gold);
+            margin-bottom: 6px;
+            word-break: keep-all;
+        }
+
+        .news-title {
+            font-size: 1.12rem;
+            color: var(--ink);
+            margin-bottom: 6px;
+            word-break: keep-all;
+        }
+
+        .news-desc {
+            font-size: 0.92rem;
+            color: var(--ink-sub);
+            word-break: keep-all;
+        }
+
+        .news-original {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--navy-700);
+            border-bottom: 1px solid var(--navy-700);
+        }
+
+        .news-original:hover { color: var(--gold); border-color: var(--gold); }
 
         .carousel-btn {
             position: absolute;
-            top: 50%;
+            top: calc(var(--media-h) / 2);
             transform: translateY(-50%);
             background: #fff;
             border: 1px solid var(--border-strong);
@@ -836,9 +925,8 @@
             display: flex;
             justify-content: center;
             gap: 7px;
-            padding: 14px 0;
-            background: #fff;
-            border-top: 1px solid var(--border);
+            padding: 14px 0 18px;
+            background: var(--bg);
         }
 
         .carousel-dot {
@@ -910,6 +998,7 @@
 
             .pi-row { grid-template-columns: 1fr; text-align: center; }
             .pi-photo { margin: 0 auto; }
+            .pi-meta-line { justify-content: center; }
 
             .undergrad-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -950,10 +1039,10 @@
 
             <nav class="nav-menu" id="nav-menu">
                 <a href="#home" class="nav-link active">Home</a>
+                <a href="#news" class="nav-link">News</a>
                 <a href="#member" class="nav-link">Member</a>
                 <a href="#publications" class="nav-link">Publications</a>
                 <a href="#projects" class="nav-link">Projects</a>
-                <a href="#news" class="nav-link">News</a>
             </nav>
 
             <div class="nav-actions">
@@ -1017,13 +1106,81 @@
 
         <!--
             ===================================================================
-            [ Member (구성원) 관리 가이드 ]
-            - 교수 / 연구원 / 학부연구생 카테고리별로 인원 정보를 수정하거나 추가할 수 있습니다.
-            - 인원 추가 방법: 기존 <div class="student-card">...</div> 블록을 복사해 붙여넣은 뒤,
-              사진 파일 경로(images/파일명.png), 이름, 학과명, 이메일 주소를 변경해주세요.
+            [ News (소식 및 포스터 갤러리) 관리 가이드 ]
+            - 소식 추가 방법: <div class="carousel-track"> 안의 <figure class="news-slide">...</figure>
+              블록을 복사해 맨 앞에 붙여넣고(최신 소식이 첫 슬라이드), 이미지 경로와 날짜·제목·설명을 수정하세요.
+            - 사진은 원본 해상도 그대로 images/ 폴더에 넣으면 됩니다. (화면에 맞게 자동으로 줄여서 표시되고,
+              '원본 보기'를 누르면 원본 크기로 열립니다)
             ===================================================================
         -->
-        <section id="member" class="band band-alt">
+        <section id="news" class="band band-alt">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Updates</span>
+                    <h2 class="section-title">News</h2>
+                </div>
+
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carousel-track">
+                        <figure class="news-slide">
+                            <div class="news-media">
+                                <img src="images/news_ksie_2026_fall.jpg"
+                                    alt="대한산업공학회 2026 추계학술대회 현수막 앞에서 촬영한 HADA Lab 학부연구생 단체사진"
+                                    decoding="async">
+                            </div>
+                            <figcaption class="news-caption">
+                                <div class="news-date">2026.12.03 – 12.04 · BPEX 부산항국제전시컨벤션센터</div>
+                                <h3 class="news-title">대한산업공학회 2026 추계학술대회</h3>
+                                <p class="news-desc">HADA Lab 학부연구생(RA) 전원이 1저자로 논문을 투고하여 학술대회에
+                                    참가했습니다.</p>
+                                <a class="news-original" href="images/news_ksie_2026_fall.jpg" target="_blank"
+                                    rel="noopener"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> 원본
+                                    보기</a>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="news-slide">
+                            <div class="news-media">
+                                <img src="images/news1.png" alt="HADA Lab 홈페이지 오픈 안내 포스터" decoding="async">
+                            </div>
+                            <figcaption class="news-caption">
+                                <h3 class="news-title">HADA Lab 홈페이지 오픈</h3>
+                                <p class="news-desc">HADA Lab 공식 홈페이지가 오픈했습니다.</p>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="news-slide">
+                            <div class="news-media">
+                                <img src="images/news2.png" alt="HADA Lab 연구원 모집 포스터" decoding="async">
+                            </div>
+                            <figcaption class="news-caption">
+                                <h3 class="news-title">연구원 모집</h3>
+                                <p class="news-desc">데이터 분석과 Human-AI Collaboration에 함께할 연구자를 찾습니다.
+                                    문의: <a href="mailto:hj@hufs.ac.kr">hj@hufs.ac.kr</a></p>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <button class="carousel-btn c-prev" onclick="prevSlide()"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn c-next" onclick="nextSlide()"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-dots" id="carousel-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+            ===================================================================
+            [ Member (구성원) 관리 가이드 ]
+            - 교수 / 학부연구생(RA) / 2026 Summer Intern 카테고리별로 인원 정보를 수정하거나 추가할 수 있습니다.
+            - 인원 추가 방법: 기존 <div class="student-card">...</div> 블록을 복사해 붙여넣은 뒤,
+              사진 파일 경로(images/파일명.png), 이름, 학과명, 이메일 주소를 변경해주세요.
+              (사진이 필요하면 카드 맨 위에 <div class="student-img-frame"><img src="..." alt="..."></div> 추가)
+            - RA 인원이 확정되면 <div class="recruit-slot">...</div> 를
+              <div class="undergrad-grid"> + student-card 블록들로 교체하면 됩니다.
+            ===================================================================
+        -->
+        <section id="member" class="band">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Team</span>
@@ -1050,14 +1207,22 @@
                     </div>
                 </div>
 
-                <!-- Research Assistants (Undergraduate) Section -->
+                <!-- Research Assistants (Undergraduate) Section — 현재 모집 중 (인원 확정 시 recruit-slot 을 undergrad-grid 로 교체) -->
                 <div class="member-group">
                     <h3 class="member-group-title">Research Assistants (Undergraduate)</h3>
-                    <div class="undergrad-grid">
+                    <div class="recruit-slot">
+                        <span class="recruit-badge"><i class="fa-solid fa-user-plus"></i> Now Recruiting</span>
+                        <p class="recruit-title">Seeking Undergraduate Research Assistants</p>
+                        <p class="recruit-desc">We are looking for undergraduate students interested in data analytics and Human-AI Collaboration who plan to pursue a master's degree.<br>Feel free to reach out anytime.</p>
+                        <a class="recruit-contact" href="mailto:hj@hufs.ac.kr"><i class="fa-regular fa-envelope"></i> hj@hufs.ac.kr</a>
+                    </div>
+                </div>
+
+                <!-- 2026 Summer Intern Section (사진 없이 이름 · 소속 · 연락처만 표시) -->
+                <div class="member-group">
+                    <h3 class="member-group-title">2026 Summer Intern</h3>
+                    <div class="undergrad-grid intern-grid">
                         <div class="student-card">
-                            <div class="student-img-frame">
-                                <img src="images/kang_haneul.png" alt="Haneul Kang">
-                            </div>
                             <div class="student-name">Haneul Kang</div>
                             <div class="student-dept">Division of AI &amp; Data Convergence</div>
                             <div class="student-email"><a
@@ -1065,9 +1230,6 @@
                         </div>
 
                         <div class="student-card">
-                            <div class="student-img-frame">
-                                <img src="images/gwon_habin.png" alt="Habin Kwon">
-                            </div>
                             <div class="student-name">Habin Kwon</div>
                             <div class="student-dept">Division of AI &amp; Data Convergence</div>
                             <div class="student-email"><a
@@ -1075,9 +1237,6 @@
                         </div>
 
                         <div class="student-card">
-                            <div class="student-img-frame">
-                                <img src="images/ahn_jaeho.png" alt="Jaeho Ahn">
-                            </div>
                             <div class="student-name">Jaeho Ahn</div>
                             <div class="student-dept">Division of AI &amp; Data Convergence</div>
                             <div class="student-email"><a
@@ -1085,23 +1244,13 @@
                         </div>
 
                         <div class="student-card">
-                            <div class="student-img-frame">
-                                <img src="images/jang_yeji.png" alt="Yeji Jang">
-                            </div>
                             <div class="student-name">Yeji Jang</div>
                             <div class="student-dept">Division of AI &amp; Data Convergence</div>
                             <div class="student-email"><a
                                     href="mailto:202404446@hufs.ac.kr">202404446@hufs.ac.kr</a></div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Callout Banner -->
-                <div class="callout-banner">
-                    <h3>Your name could be here</h3>
-                    <p>We're always open to curious minds — reach out to join HADA Lab.</p>
-                </div>
-            </div>
+                </div>            </div>
         </section>
 
         <!--
@@ -1112,7 +1261,7 @@
             - data-search 속성: 검색 기능용 소문자 키워드(저자명, 제목 핵심 단어 등) 입력
             ===================================================================
         -->
-        <section id="publications" class="band">
+        <section id="publications" class="band band-alt">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Research Output</span>
@@ -1367,7 +1516,7 @@
               과제명, 수행 기관(예: 현대모비스), 과제 기간을 수정 작성하시면 됩니다.
             ===================================================================
         -->
-        <section id="projects" class="band band-alt">
+        <section id="projects" class="band">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Ongoing Work</span>
@@ -1381,33 +1530,6 @@
             </div>
         </section>
 
-        <!--
-            ===================================================================
-            [ News (소식 및 포스터 갤러리) 관리 가이드 ]
-            - 이미지 추가 방법: <div class="carousel-track"> 안에 <img> 태그를 새로 추가하시면
-              슬라이더 캐러셀에 자동 포함됩니다.
-            ===================================================================
-        -->
-        <section id="news" class="band">
-            <div class="container">
-                <div class="section-head">
-                    <span class="eyebrow">Updates</span>
-                    <h2 class="section-title">News</h2>
-                </div>
-
-                <div class="carousel-container">
-                    <div class="carousel-track" id="carousel-track">
-                        <img src="images/news1.png" alt="HADA Lab News Poster 1">
-                        <img src="images/news2.png" alt="HADA Lab News Poster 2">
-                    </div>
-                    <button class="carousel-btn c-prev" onclick="prevSlide()"><i
-                            class="fa-solid fa-chevron-left"></i></button>
-                    <button class="carousel-btn c-next" onclick="nextSlide()"><i
-                            class="fa-solid fa-chevron-right"></i></button>
-                    <div class="carousel-dots" id="carousel-dots"></div>
-                </div>
-            </div>
-        </section>
 
     </main>
 
@@ -1530,8 +1652,9 @@
                 }
             });
 
-            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
-                currentId = 'news';
+            // At the very bottom, highlight the last section in the page
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50 && sections.length) {
+                currentId = sections[sections.length - 1].getAttribute('id');
             }
 
             if (currentId) {
